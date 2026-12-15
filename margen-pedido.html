@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de margen por pedido y precio mínimo | Impulso Pymes IA</title>
+<meta name="description" content="¿Cuánto te queda después de pagar el envío? Calculá el margen en euros y porcentaje y el precio para cubrir costes y comisiones. Ejemplo editable y plantilla n8n.">
+<link rel="canonical" href="https://matiasconsultor.github.io/recursos-ia-pymes/margen-pedido.html">
+<style>
+* { box-sizing:border-box }
+body { margin:auto; max-width:1020px; padding:32px 5%; color:#122f40; background:#f5f8f6; font:17px/1.55 system-ui,sans-serif }
+a { color:#00665f; text-underline-offset:3px }
+nav,footer { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; font-size:15px }
+h1 { font-size:clamp(32px,5vw,52px); line-height:1.08; letter-spacing:-.04em; max-width:800px; margin:42px 0 14px }
+h2 { line-height:1.2; margin-top:32px }
+main { display:grid; grid-template-columns:1.25fr 1fr; gap:20px; margin:28px 0 }
+form,aside { border-radius:18px; padding:24px }
+form { background:white; border:1px solid #d6e2df; display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+label { display:flex; flex-direction:column; justify-content:space-between; font-size:15px; font-weight:600 }
+input,button { padding:10px; font:inherit; border:1px solid #adc1c0; border-radius:7px; color:inherit; background:white }
+input { width:100%; margin-top:6px; font-size:18px }
+button { grid-column:1/-1; cursor:pointer; color:#00665f; font-weight:650 }
+aside { background:#10394a; color:white }
+dl { margin:0 }
+dd { margin:0 0 12px; color:#8ef0c9; font-size:26px; font-weight:700; font-variant-numeric:tabular-nums }
+dd:first-of-type { font-size:36px }
+footer { margin:36px 0; border-top:1px solid #cddcd9; padding-top:20px }
+@media(max-width:720px){main{grid-template-columns:1fr}form,aside{padding:16px}body{padding-top:18px}}
+</style>
+</head>
+<body>
+<nav><strong>Impulso Pymes IA</strong><a href="https://github.com/MatiasConsultor/recursos-ia-pymes">Recursos en GitHub</a></nav>
+<h1>Calculadora de margen por pedido y precio mínimo</h1>
+<p>¿Cuánto te queda después de pagar el envío? Cambiá los datos del ejemplo para probar tu caso.</p>
+<main>
+<form id="datos">
+  <label>Total cobrado, con portes (€)<input name="venta" type="number" min="0" max="100000000" step="0.01" required value="50"></label>
+  <label>Coste del producto (€)<input name="coste" type="number" min="0" max="100000000" step="0.01" required value="48"></label>
+  <label>Transporte a tu cargo (€)<input name="envio" type="number" min="0" max="100000000" step="0.01" required value="6"></label>
+  <label>Otros costes variables fijos por pedido (€)<input name="extras" type="number" min="0" max="100000000" step="0.01" required value="0"></label>
+  <label>Comisión sobre la venta (%)<input name="comision" type="number" min="0" max="100" step="0.01" required value="0"></label>
+  <label>Margen deseado sobre la venta (%)<input name="meta" type="number" min="0" max="100" step="0.01" required value="10"></label>
+  <button type="reset">Restaurar ejemplo</button>
+</form>
+<aside aria-live="polite">
+<dl id="resultados"></dl>
+<p id="aviso"></p>
+</aside>
+</main>
+<h2>Cómo interpretar el resultado</h2>
+<p>Usá importes sin IVA. El margen por pedido resta al cobro el producto, el transporte, los demás costes variables y la comisión. El porcentaje se calcula sobre el total cobrado. Quedan fuera los costes generales de la empresa.</p>
+<p>Para hallar el precio objetivo dividimos los costes en euros entre 1 menos las tasas de comisión y margen expresadas como fracciones. Redondeamos el precio hacia arriba al céntimo. El umbral para cubrir costes usa margen cero.</p>
+<p>Con 54 € de costes y sin comisión, cobrar 60 € deja 6 €, el 10 % del precio. Si el cliente paga portes, sumalos una sola vez al cobro.</p>
+<p><a href="https://github.com/MatiasConsultor/recursos-ia-pymes/blob/main/margen.json">Ver la plantilla básica de n8n</a> · <a href="https://medium.com/@mmontico/el-pedido-de-50-que-te-cuesta-4-vender-29f25f5bfb1c">Leer el caso en Medium</a></p>
+<p>El cálculo se realiza en tu navegador. Podés guardar este archivo HTML y usarlo sin conexión.</p>
+<footer><span>Matias Montico · <a href="https://impulsopymesia.com/recursos/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=recursos_ia_pymes&amp;utm_content=margen-pedido">Impulso Pymes IA</a></span><a href="stock.html">Calcular reposición</a></footer>
+<script>
+const form = document.querySelector('#datos');
+const results = document.querySelector('#resultados');
+const note = document.querySelector('#aviso');
+
+function show(label, value) {
+  const title = document.createElement('dt');
+  const amount = document.createElement('dd');
+  title.textContent = label;
+  amount.textContent = value;
+  results.append(title, amount);
+}
+
+function calculate() {
+  results.replaceChildren();
+  if (!form.checkValidity()) {
+    note.textContent = 'Completá los campos con números válidos y sin valores negativos.';
+    return;
+  }
+  const values = {};
+  for (const field of form.querySelectorAll('input')) {
+    values[field.name] = field.valueAsNumber;
+  }
+  const { venta, coste, envio, extras, comision, meta } = values;
+  const cents = value => Math.round(value * 100);
+  const money = n => (n / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+  const price = cents(venta);
+  const cost = cents(coste) + cents(envio) + cents(extras);
+  const rate = cents(comision);
+  const target = cents(meta);
+  if (!price || rate + target >= 10000) {
+    note.textContent = 'Ingresá una venta mayor que cero y una suma de comisión y margen inferior al 100 %.';
+    return;
+  }
+  const margin = price - cost - price * rate / 10000;
+  show('Margen del pedido', money(Math.round(margin)));
+  show('Margen sobre la venta', (margin / price).toLocaleString('es-ES', { style: 'percent', maximumFractionDigits: 2 }));
+  show('Precio para cubrir costes', money(Math.ceil(cost * 10000 / (10000 - rate))));
+  const required = Math.ceil(cost * 10000 / (10000 - rate - target));
+  show('Precio para el margen deseado', money(required));
+  note.textContent = price >= required ? 'El pedido alcanza el margen deseado.' : 'Para alcanzar el objetivo faltan ' + money(required - price) + ' de ingreso por pedido.';
+}
+form.addEventListener('input', calculate);
+form.addEventListener('reset', () => requestAnimationFrame(calculate));
+form.addEventListener('submit', event => event.preventDefault());
+calculate();
+</script>
+</body>
+</html>
