@@ -1,0 +1,73 @@
+{
+  "name": "Reposición de inventario · Impulso Pymes IA",
+  "nodes": [
+    {
+      "name": "Iniciar",
+      "id": "0735a030-ab7c-4212-a193-000000000000",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Datos ficticios",
+      "id": "0735a030-ab7c-4212-a193-000000000001",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const filas = [\n  {\n    \"id\": \"A\",\n    \"stock\": 8,\n    \"pendiente\": 2,\n    \"minimo\": 12,\n    \"objetivo\": 30\n  },\n  {\n    \"id\": \"B\",\n    \"stock\": 10,\n    \"pendiente\": 3,\n    \"minimo\": 12,\n    \"objetivo\": 30\n  }\n];\nreturn filas.map(json => ({ json }));"
+      }
+    },
+    {
+      "name": "Reposición de inventario",
+      "id": "0735a030-ab7c-4212-a193-000000000002",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function procesar({ stock, pendiente, minimo, objetivo }) {\n  const disponible = stock + pendiente;\n  if (objetivo < minimo) throw new Error('Objetivo inferior al mínimo');\n  return { disponible, pedido: disponible < minimo ? objetivo - disponible : 0 };\n}\n\nreturn $input.all().map(({ json }, index) => {\n  const { id, stock, pendiente, minimo, objetivo } = json;\n  if (typeof id !== 'string' || !id.trim() ||\n      !Number.isFinite(stock) || stock < 0 ||\n      !Number.isFinite(pendiente) || pendiente < 0 ||\n      !Number.isFinite(minimo) || minimo < 0 ||\n      !Number.isFinite(objetivo) || objetivo < 0) {\n    throw new Error('Datos inválidos en fila ' + (index + 1));\n  }\n  return { json: { id, ...procesar(json) }, pairedItem: { item: index } };\n});"
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar": {
+      "main": [
+        [
+          {
+            "node": "Datos ficticios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos ficticios": {
+      "main": [
+        [
+          {
+            "node": "Reposición de inventario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
