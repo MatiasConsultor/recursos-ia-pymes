@@ -4,6 +4,15 @@ Recursos prácticos de **Matias Montico · [Impulso Pymes IA](https://impulsopym
 
 [Cinco plantillas n8n](#cinco-plantillas-de-n8n-para-pymes) · **[Calcular el ROI en el navegador](https://matiasconsultor.github.io/recursos-ia-pymes/)** · [Hacer el laboratorio de presupuestos](#laboratorio-abierto-de-ia-para-pymes) · [Descargar el flujo de n8n](https://raw.githubusercontent.com/MatiasConsultor/recursos-ia-pymes/main/flujo-consultas-pyme-n8n.json)
 
+## Calculadoras de inventario y rentabilidad
+
+Probá los ejemplos desde el navegador, sin registro. Los datos se calculan en tu dispositivo.
+
+- **[Calcular stock y reposición](https://matiasconsultor.github.io/recursos-ia-pymes/stock.html)**. ¿Por qué pueden faltar dos unidades aunque la regla de compra sugiera pedir cero? Cambiá los días de venta antes de la entrega y compará el resultado con el [flujo de reposición](reposicion.json).
+- **[Calcular margen por pedido y precio mínimo](https://matiasconsultor.github.io/recursos-ia-pymes/margen-pedido.html)**. Probá cuánto tenés que cobrar para conservar un 10 % de margen con 54 € de costes. Añadí una comisión del 5 % y observá cómo cambia el precio objetivo. Incluye una [plantilla básica de n8n](margen.json).
+
+## Diagnóstico, automatización y ROI
+
 | Recurso | Qué resuelve | Versión web |
 | --- | --- | --- |
 | [Checklist de madurez digital](checklist-madurez-digital.md) | Evalúa 25 prácticas en cinco áreas y elige un objetivo de mejora. | [Diagnóstico interactivo](https://impulsopymesia.com/recursos/checklist-madurez-digital/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_checklist-madurez-digital) |
