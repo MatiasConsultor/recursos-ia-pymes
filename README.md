@@ -2,7 +2,7 @@
 
 Recursos prácticos de **Matias Montico · [Impulso Pymes IA](https://impulsopymesia.com/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_inicio)** para decidir qué proceso conviene mejorar primero y cómo comprobar si el cambio funcionó.
 
-**[Calcular el ROI en el navegador](https://matiasconsultor.github.io/recursos-ia-pymes/)** · [Hacer el laboratorio de presupuestos](#laboratorio-abierto-de-ia-para-pymes) · [Descargar el flujo de n8n](https://raw.githubusercontent.com/MatiasConsultor/recursos-ia-pymes/main/flujo-consultas-pyme-n8n.json)
+[Cinco plantillas n8n](#cinco-plantillas-de-n8n-para-pymes) · **[Calcular el ROI en el navegador](https://matiasconsultor.github.io/recursos-ia-pymes/)** · [Hacer el laboratorio de presupuestos](#laboratorio-abierto-de-ia-para-pymes) · [Descargar el flujo de n8n](https://raw.githubusercontent.com/MatiasConsultor/recursos-ia-pymes/main/flujo-consultas-pyme-n8n.json)
 
 | Recurso | Qué resuelve | Versión web |
 | --- | --- | --- |
@@ -13,7 +13,23 @@ Recursos prácticos de **Matias Montico · [Impulso Pymes IA](https://impulsopym
 
 Empezá con el checklist. Después compará dos o tres tareas en la matriz y pasá la candidata por la calculadora. Medí durante una semana el tiempo por tarea, incluida la revisión, para sustituir los supuestos por datos propios.
 
+## Cinco plantillas de n8n para pymes
+
+Cada flujo funciona con datos ficticios y arranque manual. Abrí el JSON, pulsá **Download raw file** y en n8n elegí **Import from File → Execute workflow**. Revisá la salida del último nodo. Para probar con otros valores, editá las filas de **Datos ficticios**. Usá números sin símbolos de moneda y una misma moneda por lote.
+
+| Plantilla | Qué comprueba | Salida del ejemplo |
+| --- | --- | --- |
+| [Reposición de inventario](reposicion.json) | Suma stock y entradas pendientes. Si el total baja del mínimo, calcula cuánto pedir para llegar al objetivo. | A necesita 20 unidades y B ninguna. |
+| [Control de cobros](cobros.json) | Resta lo pagado y marca saldos vencidos o pagos en exceso. Usá días negativos antes del vencimiento. | F1 tiene 120 pendientes de revisión y F2 está cerrada. |
+| [Seguimiento comercial](presupuestos.json) | Selecciona presupuestos abiertos con cinco o más días sin respuesta. | Solo P1 requiere seguimiento. |
+| [Margen por pedido](margen.json) | Descuenta coste y envío de la venta y divide el margen por la venta. | V1 deja un 30 % y V2 pierde un 8 %. |
+| [Prioridad de incidencias](incidencias.json) | Un bloqueo es urgente. Sin bloqueo, a partir de 24 horas la prioridad es alta. | T1 urgente, T2 alta y T3 normal. |
+
+Son ejemplos locales sin credenciales ni envíos. Probamos la lógica JavaScript con 11 registros ficticios y entradas incompletas. Antes de conectarlos a una fuente real, verificá los campos y las salidas en tu versión de n8n.
+
 ## Laboratorio abierto de IA para pymes
+
+**[Descargar la versión v1.0 y ver la guía de uso](https://github.com/MatiasConsultor/recursos-ia-pymes/releases/tag/v1.0)**
 
 **¿Compensa preparar presupuestos con IA?** En diez casos ficticios, el trabajo baja de 120 a 73 minutos contando revisión y correcciones. Con 40 presupuestos mensuales se liberan unas 3 horas y 8 minutos. Si la herramienta cuesta 35 € al mes y ningún gasto desaparece, la caja empeora en 35 € al mes.
 
