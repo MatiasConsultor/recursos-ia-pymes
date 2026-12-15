@@ -1,19 +1,26 @@
-# IA para pymes: diagnóstico, prioridades y calculadora de ROI
+# IA para pymes en español · Automatización con n8n y cálculo del ROI
 
-Recursos prácticos de **Matias Montico · [Impulso Pymes IA](https://impulsopymesia.com/)** para decidir qué proceso conviene mejorar primero y cómo comprobar si el cambio funcionó.
+Recursos prácticos de **Matias Montico · [Impulso Pymes IA](https://impulsopymesia.com/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_inicio)** para decidir qué proceso conviene mejorar primero y cómo comprobar si el cambio funcionó.
+
+**[Calcular el ROI en el navegador](https://matiasconsultor.github.io/recursos-ia-pymes/)** · [Hacer el laboratorio de presupuestos](#laboratorio-abierto-de-ia-para-pymes) · [Descargar el flujo de n8n](https://raw.githubusercontent.com/MatiasConsultor/recursos-ia-pymes/main/flujo-consultas-pyme-n8n.json)
 
 | Recurso | Qué resuelve | Versión web |
 | --- | --- | --- |
-| [Checklist de madurez digital](checklist-madurez-digital.md) | Evalúa 25 prácticas en cinco áreas y elige un objetivo de mejora. | [Diagnóstico interactivo](https://impulsopymesia.com/recursos/checklist-madurez-digital/) |
-| [Matriz para priorizar procesos](priorizar-procesos.md) | Ordena tareas según las horas que pueden liberarse, el esfuerzo y las condiciones para empezar. | [Recursos y guías para pymes](https://impulsopymesia.com/recursos/) |
-| [Calculadora de ROI de IA](index.html) | Distingue el valor del tiempo aprovechado del ahorro real de caja. | [Calculadora y metodología](https://impulsopymesia.com/recursos/calculadora-roi-ia/) |
-| [Flujo de consultas para n8n](flujo-consultas-pyme-n8n.json) | Clasifica consultas y prepara borradores para que el equipo los revise. | [Plantilla y guía de configuración](https://impulsopymesia.com/recursos/plantilla-n8n-pymes/) |
+| [Checklist de madurez digital](checklist-madurez-digital.md) | Evalúa 25 prácticas en cinco áreas y elige un objetivo de mejora. | [Diagnóstico interactivo](https://impulsopymesia.com/recursos/checklist-madurez-digital/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_checklist-madurez-digital) |
+| [Matriz para priorizar procesos](priorizar-procesos.md) | Ordena tareas según las horas que pueden liberarse, el esfuerzo y las condiciones para empezar. | [Recursos y guías para pymes](https://impulsopymesia.com/recursos/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_recursos) |
+| [Calculadora de ROI de IA](index.html) | Distingue el valor del tiempo aprovechado del ahorro real de caja. | [Calculadora y metodología](https://impulsopymesia.com/recursos/calculadora-roi-ia/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_calculadora-roi-ia) |
+| [Flujo de consultas para n8n](flujo-consultas-pyme-n8n.json) | Clasifica consultas y prepara borradores para que el equipo los revise. | [Plantilla y guía de configuración](https://impulsopymesia.com/recursos/plantilla-n8n-pymes/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_plantilla-n8n-pymes) |
 
 Empezá con el checklist. Después compará dos o tres tareas en la matriz y pasá la candidata por la calculadora. Medí durante una semana el tiempo por tarea, incluida la revisión, para sustituir los supuestos por datos propios.
 
-## Ejercicio guiado: preparar presupuestos con IA
+## Laboratorio abierto de IA para pymes
 
-[Compará diez presupuestos antes y después de un borrador con IA](ejercicios/automatizar-presupuestos/README.md). Incluye datos ficticios descargables, el tiempo de revisión y los resultados esperados a 20 y 40 presupuestos al mes.
+**¿Compensa preparar presupuestos con IA?** En diez casos ficticios, el trabajo baja de 120 a 73 minutos contando revisión y correcciones. Con 40 presupuestos mensuales se liberan unas 3 horas y 8 minutos. Si la herramienta cuesta 35 € al mes y ningún gasto desaparece, la caja empeora en 35 € al mes.
+
+- **Para practicar en 35 minutos**, abrí el [ejercicio con resultados](<ejercicios/automatizar-presupuestos/README.md>) y los [diez casos en CSV](ejercicios/automatizar-presupuestos/casos.csv). Repetí el cálculo con la mitad de pedidos. ¿Seguirías pagando la herramienta?
+- **Para impartir una clase de 45 minutos**, usá la [guía docente](ejercicios/automatizar-presupuestos/guia-docente.md), la [rúbrica](ejercicios/automatizar-presupuestos/rubrica.md) y la [ficha de revisión](ejercicios/automatizar-presupuestos/revision-docente.md). Solo necesitás una hoja de cálculo o papel y lápiz.
+
+Los [materiales del laboratorio](ejercicios/automatizar-presupuestos/LICENSE.md) se pueden adaptar con atribución (CC BY 4.0). Si probaste el ejercicio, [contanos qué instrucción cambiarías](https://github.com/MatiasConsultor/recursos-ia-pymes/issues/new?title=Revisi%C3%B3n%20del%20laboratorio) sin incluir datos de clientes.
 
 ## Calculadora: cómo usarla
 
@@ -35,5 +42,9 @@ Para comprobar el ejemplo y los casos límite, ejecutá `node --test test-roi.cj
 **Prueba en n8n 2.49.7 (26/11/2026):** el webhook respondió HTTP 200 en tres escenarios con datos ficticios. Con una salida válida se generó el borrador; una salida inválida o un HTTP 503 del proveedor pasaron a revisión manual sin borrador. Se verificaron el registro y el aviso con servicios simulados.
 
 Antes de usarla en producción, verificá los nodos de Google Sheets, Gmail y el proveedor de IA con credenciales y datos de prueba. La plantilla se distribuye desactivada y sin credenciales.
+
+## Aplicarlo en tu empresa
+
+Si querés practicar con tareas de tu equipo, consultá la [formación en IA para empresas](https://impulsopymesia.com/formacion-ia-empresas/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_formacion-ia-empresas). Si necesitás elegir qué proceso automatizar y medir el resultado, revisá la [consultoría de transformación digital para pymes](https://impulsopymesia.com/consultor-transformacion-digital-pymes/?utm_source=github&utm_medium=referral&utm_campaign=recursos_ia_pymes&utm_content=readme_consultor-transformacion-digital-pymes).
 
 Material de trabajo para pymes y autónomos. Al citarlo, acreditá a **Impulso Pymes IA** y enlazá el recurso correspondiente.
