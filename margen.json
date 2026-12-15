@@ -1,0 +1,73 @@
+{
+  "name": "Margen por pedido · Impulso Pymes IA",
+  "nodes": [
+    {
+      "name": "Iniciar",
+      "id": "0735a030-ab7c-4212-a193-000000000030",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Datos ficticios",
+      "id": "0735a030-ab7c-4212-a193-000000000031",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const filas = [\n  {\n    \"id\": \"V1\",\n    \"venta\": 100,\n    \"coste\": 65,\n    \"envio\": 5\n  },\n  {\n    \"id\": \"V2\",\n    \"venta\": 50,\n    \"coste\": 48,\n    \"envio\": 6\n  }\n];\nreturn filas.map(json => ({ json }));"
+      }
+    },
+    {
+      "name": "Margen por pedido",
+      "id": "0735a030-ab7c-4212-a193-000000000032",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function procesar({ venta, coste, envio }) {\n  if (venta === 0) throw new Error('La venta debe ser positiva');\n  const margen = Math.round((venta - coste - envio) * 100) / 100;\n  return { margen, porcentaje: Math.round(margen / venta * 10000) / 100 };\n}\n\nreturn $input.all().map(({ json }, index) => {\n  const { id, venta, coste, envio } = json;\n  if (typeof id !== 'string' || !id.trim() ||\n      !Number.isFinite(venta) || venta < 0 ||\n      !Number.isFinite(coste) || coste < 0 ||\n      !Number.isFinite(envio) || envio < 0) {\n    throw new Error('Datos inválidos en fila ' + (index + 1));\n  }\n  return { json: { id, ...procesar(json) }, pairedItem: { item: index } };\n});"
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar": {
+      "main": [
+        [
+          {
+            "node": "Datos ficticios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos ficticios": {
+      "main": [
+        [
+          {
+            "node": "Margen por pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
