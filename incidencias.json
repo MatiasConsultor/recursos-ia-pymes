@@ -1,0 +1,73 @@
+{
+  "name": "Priorización de incidencias · Impulso Pymes IA",
+  "nodes": [
+    {
+      "name": "Iniciar",
+      "id": "0735a030-ab7c-4212-a193-000000000040",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Datos ficticios",
+      "id": "0735a030-ab7c-4212-a193-000000000041",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const filas = [\n  {\n    \"id\": \"T1\",\n    \"bloqueo\": true,\n    \"horas\": 1\n  },\n  {\n    \"id\": \"T2\",\n    \"bloqueo\": false,\n    \"horas\": 25\n  },\n  {\n    \"id\": \"T3\",\n    \"bloqueo\": false,\n    \"horas\": 3\n  }\n];\nreturn filas.map(json => ({ json }));"
+      }
+    },
+    {
+      "name": "Priorización de incidencias",
+      "id": "0735a030-ab7c-4212-a193-000000000042",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function procesar({ bloqueo, horas }) {\n  return { prioridad: bloqueo ? 'Urgente' : horas >= 24 ? 'Alta' : 'Normal' };\n}\n\nreturn $input.all().map(({ json }, index) => {\n  const { id, bloqueo, horas } = json;\n  if (typeof id !== 'string' || !id.trim() ||\n      typeof bloqueo !== 'boolean' ||\n      !Number.isFinite(horas) || horas < 0) {\n    throw new Error('Datos inválidos en fila ' + (index + 1));\n  }\n  return { json: { id, ...procesar(json) }, pairedItem: { item: index } };\n});"
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar": {
+      "main": [
+        [
+          {
+            "node": "Datos ficticios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos ficticios": {
+      "main": [
+        [
+          {
+            "node": "Priorización de incidencias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
