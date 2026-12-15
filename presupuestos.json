@@ -1,0 +1,73 @@
+{
+  "name": "Seguimiento de presupuestos · Impulso Pymes IA",
+  "nodes": [
+    {
+      "name": "Iniciar",
+      "id": "0735a030-ab7c-4212-a193-000000000020",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Datos ficticios",
+      "id": "0735a030-ab7c-4212-a193-000000000021",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const filas = [\n  {\n    \"id\": \"P1\",\n    \"diasSinRespuesta\": 6,\n    \"abierto\": true\n  },\n  {\n    \"id\": \"P2\",\n    \"diasSinRespuesta\": 9,\n    \"abierto\": false\n  }\n];\nreturn filas.map(json => ({ json }));"
+      }
+    },
+    {
+      "name": "Seguimiento de presupuestos",
+      "id": "0735a030-ab7c-4212-a193-000000000022",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function procesar({ diasSinRespuesta, abierto }) {\n  return { seguimiento: abierto && diasSinRespuesta >= 5 };\n}\n\nreturn $input.all().map(({ json }, index) => {\n  const { id, diasSinRespuesta, abierto } = json;\n  if (typeof id !== 'string' || !id.trim() ||\n      !Number.isFinite(diasSinRespuesta) || diasSinRespuesta < 0 ||\n      typeof abierto !== 'boolean') {\n    throw new Error('Datos inválidos en fila ' + (index + 1));\n  }\n  return { json: { id, ...procesar(json) }, pairedItem: { item: index } };\n});"
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar": {
+      "main": [
+        [
+          {
+            "node": "Datos ficticios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos ficticios": {
+      "main": [
+        [
+          {
+            "node": "Seguimiento de presupuestos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
